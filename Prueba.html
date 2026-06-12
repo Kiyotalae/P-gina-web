@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FotosPack</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" id="adtest-script"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0a0a;--s1:#111;--s2:#1a1a1a;--s3:#222;
+  --gold:#f0c040;--goldd:#c49a20;--goldl:#fde68a;
+  --text:#f0f0f0;--muted:#666;--muted2:#444;
+  --ok:#22c55e;--err:#ef4444;--border:#2a2a2a;
+}
+html,body{min-height:100%;font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ═══════════════════════════════
+   AVISO
+═══════════════════════════════ */
+#s-warn{
+  display:none;min-height:100vh;
+  background:radial-gradient(ellipse at 50% -10%,#1a1200,#0a0a0a 60%);
+  align-items:center;justify-content:center;padding:20px;
+}
+#s-warn.active{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.warn-box{
+  max-width:480px;width:100%;
+  background:#111;border:1px solid #2a2a2a;
+  border-radius:16px;overflow:hidden;
+  animation:fadeUp .5s ease;
+}
+.warn-hd{
+  background:linear-gradient(135deg,#1c1500,#0f0f0f);
+  border-bottom:1px solid #2a2a2a;
+  padding:28px 30px 20px;text-align:center;
+}
+.warn-hd .logo-big{
+  font-family:'Space Mono',monospace;
+  font-size:28px;font-weight:700;
+  color:var(--gold);letter-spacing:-1px;
+  margin-bottom:8px;
+}
+.warn-hd .logo-big span{color:#fff;}
+.warn-hd p{font-size:12px;color:var(--muted);}
+.warn-body{padding:20px 30px;}
+.wrow{display:flex;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,.02);border-left:2px solid var(--goldd);}
+.wrow .wi{font-size:15px;flex-shrink:0;margin-top:1px;}
+.wrow p{font-size:11px;color:var(--muted);line-height:1.6;}
+.wrow p b{color:var(--text);}
+.wcheck{display:flex;align-items:flex-start;gap:8px;margin:14px 0;cursor:pointer;}
+.wcheck input{width:14px;height:14px;flex-shrink:0;margin-top:2px;accent-color:var(--gold);}
+.wcheck span{font-size:11px;color:var(--muted);line-height:1.6;}
+.warn-foot{padding:0 30px 24px;display:flex;gap:8px;}
+.wbtn{flex:1;padding:11px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;transition:all .2s;}
+.wbtn-cancel{background:transparent;border:1px solid #2a2a2a;color:var(--muted);}
+.wbtn-cancel:hover{color:var(--text);}
+.wbtn-ok{background:var(--gold);color:#000;}
+.wbtn-ok:hover{background:#fde68a;}
+.wbtn-ok:disabled{opacity:.3;cursor:not-allowed;}
+
+/* ═══════════════════════════════
+   INICIO (LANDING)
+═══════════════════════════════ */
+#s-home{background:var(--bg);}
+.home-hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 30%,#1a1200 0%,#0a0a0a 65%);
+  text-align:center;padding:40px 20px;position:relative;overflow:hidden;
+}
+.home-hero::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 39px,#1a1a1a 39px,#1a1a1a 40px),
+             repeating-linear-gradient(90deg,transparent,transparent 39px,#1a1a1a 39px,#1a1a1a 40px);
+  opacity:.25;pointer-events:none;
+}
+.hero-logo{
+  font-family:'Space Mono',monospace;
+  font-size:clamp(48px,12vw,96px);font-weight:700;
+  color:var(--gold);letter-spacing:-3px;line-height:1;
+  margin-bottom:16px;position:relative;
+}
+.hero-logo span{color:#fff;}
+.hero-logo .cursor{
+  display:inline-block;width:4px;height:.85em;
+  background:var(--gold);margin-left:4px;
+  vertical-align:middle;animation:pulse 1s infinite;
+}
+.hero-sub{font-size:clamp(13px,2.5vw,16px);color:var(--muted);max-width:340px;line-height:1.6;margin-bottom:36px;}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);color:#000;
+  padding:14px 32px;border-radius:10px;
+  font-size:15px;font-weight:700;cursor:pointer;border:none;
+  font-family:'Space Grotesk',sans-serif;transition:all .2s;
+  box-shadow:0 0 40px rgba(240,192,64,.25);
+}
+.hero-cta:hover{background:#fde68a;transform:translateY(-2px);box-shadow:0 0 60px rgba(240,192,64,.35);}
+.hero-cta .arrow{font-size:18px;transition:transform .2s;}
+.hero-cta:hover .arrow{transform:translateX(4px);}
+.hero-chips{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.chip{
+  padding:5px 14px;border-radius:20px;font-size:11px;font-weight:600;
+  background:rgba(240,192,64,.08);border:1px solid rgba(240,192,64,.2);
+  color:var(--goldl);
+}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted2);display:flex;flex-direction:column;align-items:center;gap:4px;}
+.scroll-hint .arr{font-size:18px;animation:pulse 1.5s infinite;}
+
+/* ═══════════════════════════════
+   GALERÍA
+═══════════════════════════════ */
+#s-gal{background:var(--bg);}
+.gal-nav{
+  background:#0f0f0f;border-bottom:1px solid var(--border);
+  padding:0 20px;height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:40;
+}
+.nav-logo{
+  font-family:'Space Mono',monospace;font-size:18px;font-weight:700;
+  color:var(--gold);cursor:pointer;letter-spacing:-1px;
+}
+.nav-logo span{color:#fff;}
+.nav-right{display:flex;gap:8px;align-items:center;}
+.nbtn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;transition:all .2s;}
+.nbtn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.nbtn-ghost:hover{color:var(--text);border-color:#444;}
+
+/* grid */
+.gal-grid-wrap{padding:20px;}
+.gal-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;
+  max-width:1200px;margin:0 auto;
+}
+@media(max-width:600px){.gal-grid{grid-template-columns:repeat(2,1fr);gap:10px;}}
+
+/* card */
+.gcard{
+  background:var(--s2);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;
+}
+.gcard:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.5);border-color:#333;}
+.gcard-thumb{
+  aspect-ratio:3/4;overflow:hidden;position:relative;
+  background:#1a1a1a;display:flex;align-items:center;justify-content:center;
+}
+.gcard-img{
+  width:100%;height:100%;object-fit:cover;
+  filter:blur(18px) brightness(.7);
+  transform:scale(1.1);
+  transition:filter .3s;
+}
+.gcard-emoji{font-size:64px;filter:blur(6px);transition:filter .3s;}
+.gcard:hover .gcard-img,.gcard:hover .gcard-emoji{filter:blur(22px) brightness(.5);}
+.gcard-over{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;opacity:0;transition:opacity .25s;
+  background:rgba(0,0,0,.3);
+}
+.gcard:hover .gcard-over{opacity:1;}
+.over-icon{font-size:28px;}
+.over-txt{font-size:11px;font-weight:600;color:#fff;letter-spacing:.5px;}
+.gcard-badge{
+  position:absolute;top:8px;left:8px;
+  padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.3px;
+}
+.badge-hot{background:#ef4444;color:#fff;}
+.badge-new{background:var(--goldd);color:#000;}
+
+.gcard-info{padding:10px 12px 12px;}
+.gcard-name{font-size:13px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gcard-meta{font-size:11px;color:var(--muted);}
+
+/* ═══════════════════════════════
+   MODAL FOTO
+═══════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.9);z-index:100;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .3s ease;}
+.modal-box{
+  background:#111;border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  width:100%;max-width:420px;
+  animation:fadeUp .3s ease;
+}
+.modal-preview{
+  position:relative;aspect-ratio:3/4;max-height:55vh;overflow:hidden;
+  background:#0a0a0a;display:flex;align-items:center;justify-content:center;
+}
+.modal-preview-img{width:100%;height:100%;object-fit:cover;filter:none;}
+.modal-preview-emoji{font-size:80px;}
+.modal-close-btn{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,.7);border:1px solid #333;
+  color:#fff;border-radius:6px;padding:4px 10px;
+  font-size:18px;cursor:pointer;line-height:1;
+  font-family:'Space Grotesk',sans-serif;
+}
+.modal-body{padding:16px 20px 20px;}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:4px;}
+.modal-desc{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.modal-btns{display:flex;flex-direction:column;gap:8px;}
+.modal-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px;border-radius:8px;font-size:14px;font-weight:700;
+  cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;
+  text-decoration:none;transition:all .2s;width:100%;
+}
+.modal-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.mbtn-view{background:var(--s3);color:var(--text);border:1px solid #333;}
+.mbtn-dl-mega{background:#0070f3;color:#fff;}
+.mbtn-dl-mf{background:#e8232a;color:#fff;}
+.mbtn-dl-drive{background:#1a73e8;color:#fff;}
+.mbtn-dl-direct{background:var(--gold);color:#000;}
+
+/* VISOR FOTO */
+.viewer-overlay{
+  display:none;position:fixed;inset:0;
+  background:#000;z-index:200;
+  align-items:center;justify-content:center;flex-direction:column;
+}
+.viewer-overlay.open{display:flex;animation:fadeIn .3s ease;}
+.viewer-img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:8px;}
+.viewer-emoji{font-size:120px;}
+.viewer-close{
+  position:fixed;top:16px;right:16px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;border-radius:8px;padding:8px 16px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;
+}
+.viewer-label{margin-top:14px;font-size:13px;color:var(--muted);}
+
+/* ═══════════════════════════════
+   ADMIN LOGIN
+═══════════════════════════════ */
+#s-login{background:var(--bg);}
+#s-login.active{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;}
+.login-box{
+  max-width:360px;width:100%;
+  background:#111;border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  animation:fadeUp .4s ease;
+}
+.login-hd{padding:26px 28px 18px;border-bottom:1px solid var(--border);}
+.login-hd h2{font-size:16px;font-weight:700;color:var(--gold);}
+.login-hd p{font-size:12px;color:var(--muted);margin-top:3px;}
+.login-body{padding:20px 28px 24px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.field input{width:100%;padding:10px 12px;background:#1a1a1a;color:var(--text);border:1px solid var(--border);border-radius:7px;font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .2s;}
+.field input:focus{border-color:var(--goldd);}
+.err-msg{font-size:12px;color:var(--err);margin-bottom:12px;display:none;}
+.login-btn{width:100%;padding:11px;border-radius:8px;background:var(--gold);color:#000;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;transition:all .2s;}
+.login-btn:hover{background:#fde68a;}
+
+/* ═══════════════════════════════
+   PANEL ADMIN
+═══════════════════════════════ */
+#s-admin{background:var(--bg);}
+.admin-nav{background:#0f0f0f;border-bottom:1px solid var(--border);padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.admin-nav h1{font-size:15px;font-weight:700;color:var(--gold);}
+.admin-nav-right{display:flex;gap:8px;}
+
+.admin-tabs{display:flex;border-bottom:1px solid var(--border);background:#0f0f0f;}
+.atab{padding:12px 20px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;border:none;background:transparent;font-family:'Space Grotesk',sans-serif;}
+.atab.on{color:var(--gold);border-bottom-color:var(--gold);}
+
+.admin-body{padding:20px;max-width:1100px;margin:0 auto;}
+
+/* stats */
+.astats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:24px;}
+.astat{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.astat .n{font-size:24px;font-weight:800;color:var(--gold);}
+.astat .l{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* logs */
+.log-entry{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:10px;}
+.log-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.log-num{font-size:11px;font-weight:700;color:var(--goldd);letter-spacing:.5px;}
+.log-time{font-size:11px;color:var(--muted);}
+.log-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px;}
+.lf{background:#111;border-radius:7px;padding:8px 10px;}
+.lf .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+.lf .v{font-size:12px;word-break:break-all;}
+.lf.span2{grid-column:span 2;}
+.lf.spanAll{grid-column:1/-1;}
+.ad-yes{color:var(--err);font-weight:700;}
+.ad-no{color:var(--ok);font-weight:700;}
+
+/* editor packs */
+.packs-editor{display:flex;flex-direction:column;gap:12px;}
+.pack-edit-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+.pack-edit-card h3{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.pack-edit-card h3 .eid{font-size:11px;color:var(--muted);font-weight:400;}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+@media(max-width:560px){.edit-row{grid-template-columns:1fr;}}
+.ef{display:flex;flex-direction:column;gap:5px;}
+.ef label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600;}
+.ef input,.ef select,.ef textarea{background:#111;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .2s;width:100%;}
+.ef input:focus,.ef select:focus,.ef textarea:focus{border-color:var(--goldd);}
+.ef textarea{resize:vertical;min-height:60px;}
+.links-section{margin-top:10px;}
+.links-section label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600;display:block;margin-bottom:8px;}
+.link-row{display:flex;gap:8px;margin-bottom:7px;align-items:center;flex-wrap:wrap;}
+.link-row select{background:#111;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 8px;font-size:12px;font-family:'Space Grotesk',sans-serif;outline:none;width:100px;flex-shrink:0;}
+.link-row input{flex:1;background:#111;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px;font-family:'Space Grotesk',sans-serif;outline:none;min-width:80px;}
+.link-row input:focus,.link-row select:focus{border-color:var(--goldd);}
+.link-del{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--err);border-radius:5px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+.add-link-btn{background:transparent;border:1px dashed var(--border);color:var(--muted);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;margin-top:4px;transition:all .2s;width:100%;}
+.add-link-btn:hover{border-color:var(--goldd);color:var(--goldl);}
+.save-pack-btn{background:var(--gold);color:#000;border:none;border-radius:7px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif;margin-top:12px;transition:all .2s;}
+.save-pack-btn:hover{background:#fde68a;}
+.add-pack-btn{background:var(--s2);border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;transition:all .2s;width:100%;}
+.add-pack-btn:hover{border-color:var(--goldd);color:var(--goldl);}
+
+.img-preview-wrap{position:relative;margin-bottom:8px;}
+.img-preview{width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);}
+.img-preview-emoji{width:80px;height:80px;border-radius:8px;border:1px solid var(--border);background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:36px;}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:20px;right:20px;background:#1a1a1a;border:1px solid var(--border);border-radius:9px;padding:10px 15px;font-size:13px;display:flex;align-items:center;gap:7px;z-index:999;transform:translateY(20px);opacity:0;transition:all .3s;max-width:260px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok{border-color:var(--ok);}
+.toast.err{border-color:var(--err);}
+
+.sect-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.sect-title::after{content:'';flex:1;height:1px;background:var(--border);}
+#ad-bait{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);}
+
+/* ═══════════════════════════════
+   PANTALLA LOGIN USUARIO (pre-descarga)
+═══════════════════════════════ */
+#s-userlogin{background:var(--bg);}
+#s-userlogin.active{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px;flex-direction:column;}
+.ulogin-box{
+  max-width:400px;width:100%;
+  background:#111;border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  animation:fadeUp .4s ease;
+}
+.ulogin-hd{
+  background:linear-gradient(135deg,#1c1500,#0f0f0f);
+  border-bottom:1px solid var(--border);
+  padding:24px 28px 18px;text-align:center;
+}
+.ulogin-hd .pack-thumb-prev{font-size:40px;margin-bottom:8px;}
+.ulogin-hd h2{font-size:17px;font-weight:700;margin-bottom:3px;}
+.ulogin-hd p{font-size:12px;color:var(--muted);}
+.ulogin-body{padding:20px 28px 24px;}
+.ulogin-notice{
+  background:rgba(240,192,64,.06);border:1px solid rgba(240,192,64,.2);
+  border-radius:8px;padding:10px 12px;font-size:11px;color:var(--muted);
+  margin-bottom:16px;line-height:1.6;
+}
+.ulogin-notice b{color:var(--goldl);}
+.ufield{margin-bottom:14px;}
+.ufield label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.ufield input{width:100%;padding:11px 13px;background:#1a1a1a;color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .2s;}
+.ufield input:focus{border-color:var(--goldd);}
+.ulogin-btn{width:100%;padding:12px;border-radius:8px;background:var(--gold);color:#000;font-size:14px;font-weight:700;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;transition:all .2s;margin-top:4px;}
+.ulogin-btn:hover{background:#fde68a;}
+.ulogin-btn:disabled{opacity:.4;cursor:not-allowed;}
+.ulogin-back{display:block;text-align:center;margin-top:12px;font-size:12px;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Space Grotesk',sans-serif;}
+.ulogin-back:hover{color:var(--text);}
+
+/* banner info dispositivo post-login */
+.device-banner{
+  background:#111;border-bottom:1px solid var(--border);
+  padding:10px 20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.device-banner .db-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.device-banner .db-item b{color:var(--text);}
+.device-banner .db-warn{color:var(--err);font-weight:700;}
+.device-banner .db-ok{color:var(--ok);font-weight:700;}
+
+/* Pantalla de bloqueo Movistar */
+#s-block{
+  display:none;min-height:100vh;background:#050505;
+  align-items:center;justify-content:center;padding:30px;text-align:center;
+}
+#s-block.active{display:flex;flex-direction:column;}
+.block-box{max-width:400px;border:1px solid var(--err);padding:30px;border-radius:12px;background:#110505;}
+.block-box h1{color:var(--err);font-size:24px;margin-bottom:12px;}
+.block-box p{color:var(--muted);font-size:13px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div id="ad-bait" class="ad-banner adsbox ads adsbygoogle" aria-hidden="true">&nbsp;</div>
+
+<!-- SCREEN BLOQUEO MOVISTAR -->
+<section id="s-block" class="screen">
+  <div class="block-box">
+    <h1>⚠️ Acceso Denegado</h1>
+    <p>Lo sentimos, este servicio no está disponible para conexiones bajo el proveedor de red detectado (Movistar). Por favor, intenta desde otra red.</p>
+  </div>
+</section>
+
+<!-- ═══════ AVISO ═══════ -->
+<section id="s-warn" class="screen active">
+  <div class="warn-box">
+    <div class="warn-hd">
+      <div class="logo-big">Fotos<span>Pack</span></div>
+      <p>Antes de continuar, lee las condiciones</p>
+    </div>
+    <div class="warn-body">
+      <div class="wrow"><div class="wi">📊</div><p>Se registran automáticamente <b>datos de hardware de tu dispositivo</b>: gpu, marca, versión, sistema operativo, resolución y proveedor de red.</p></div>
+      <div class="wrow"><div class="wi">🛡️</div><p>El sitio <b>detecta bloqueadores de anuncios</b>. El resultado queda registrado en tu visita.</p></div>
+      <div class="wrow"><div class="wi">📦</div><p>Las descargas se alojan en servicios externos. Al hacer clic serás redirigido a MEGA, MediaFire o Google Drive.</p></div>
+      <label class="wcheck" for="wc">
+        <input type="checkbox" id="wc" onchange="document.getElementById('wbtn').disabled=!this.checked"/>
+        <span>Acepto las condiciones y el registro de <b>datos técnicos de mi visita</b>.</span>
+      </label>
+    </div>
+    <div class="warn-foot">
+      <button class="wbtn wbtn-cancel" onclick="showToast('Debes aceptar para continuar.','err')">Cancelar</button>
+      <button class="wbtn wbtn-ok" id="wbtn" disabled onclick="enterHome()">Aceptar →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INICIO ═══════ -->
+<section id="s-home" class="screen">
+  <div class="home-hero">
+    <div class="hero-logo">Fotos<span>Pack</span><span class="cursor"></span></div>
+    <p class="hero-sub">Packs de fotografías en alta resolución, organizados y disponibles para descargar gratis.</p>
+    <button class="hero-cta" onclick="goGallery()">Ver packs disponibles <span class="arrow">→</span></button>
+    <div class="hero-chips">
+      <span class="chip">📸 120+ Packs</span>
+      <span class="chip">⚡ Descarga directa</span>
+      <span class="chip">🆓 100% Gratis</span>
+    </div>
+    <div class="scroll-hint"><span class="arr">↓</span>desliza para explorar</div>
+  </div>
+</section>
+
+<!-- ═══════ GALERÍA ═══════ -->
+<section id="s-gal" class="screen">
+  <nav class="gal-nav">
+    <div class="nav-logo" onclick="switchScreen('s-home')">Fotos<span>Pack</span></div>
+    <div class="nav-right">
+      <button class="nbtn nbtn-ghost" onclick="showLogin()">⚙</button>
+    </div>
+  </nav>
+  <div class="device-banner" id="device-banner"></div>
+  <div class="gal-grid-wrap">
+    <div class="gal-grid" id="gal-grid"></div>
+  </div>
+</section>
+
+<!-- ═══════ MODAL FOTO ═══════ -->
+<div class="modal-overlay" id="photo-modal">
+  <div class="modal-box">
+    <div class="modal-preview" id="modal-preview">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-btns" id="modal-btns"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ VISOR ═══════ -->
+<div class="viewer-overlay" id="viewer">
+  <button class="viewer-close" onclick="closeViewer()">✕ Cerrar</button>
+  <div id="viewer-content"></div>
+  <div class="viewer-label" id="viewer-label"></div>
+</div>
+
+<!-- ═══════ LOGIN USUARIO (pre-descarga) ═══════ -->
+<section id="s-userlogin" class="screen">
+  <div class="ulogin-box">
+    <div class="ulogin-hd">
+      <div class="pack-thumb-prev" id="ulg-emoji">📸</div>
+      <h2 id="ulg-packname">Pack de fotos</h2>
+      <p>Verifica tu identidad para acceder a la descarga</p>
+    </div>
+    <div class="ulogin-body">
+      <div class="ulogin-notice">
+        🔒 Se enviará un <b>código de verificación de 6 dígitos</b> a tu correo electrónico para validar tu acceso y desbloquear los servidores de descarga.
+      </div>
+      <div class="ufield">
+        <label>Correo electrónico</label>
+        <input type="email" id="ulg-email" placeholder="ejemplo@correo.com"/>
+      </div>
+      <button class="ulogin-btn" id="ulg-btn" onclick="submitUserLogin()">Enviar código de verificación →</button>
+      <button class="ulogin-back" onclick="cancelUserLogin()">← Volver a la galería</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ADMIN LOGIN ═══════ -->
+<section id="s-login" class="screen">
+  <div class="login-box">
+    <div class="login-hd">
+      <h2>⚙️ Acceso administrador</h2>
+      <p>Solo el creador del sitio puede acceder</p>
+    </div>
+    <div class="login-body">
+      <div class="field">
+        <label>Contraseña</label>
+        <input type="password" id="admin-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPass()"/>
+      </div>
+      <div class="err-msg" id="pass-err">Contraseña incorrecta.</div>
+      <button class="login-btn" onclick="checkAdminPass()">Entrar al panel</button>
+      <div style="text-align:center;margin-top:12px;">
+        <button style="background:transparent;border:none;color:var(--muted);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;" onclick="switchScreen('s-gal')">← Volver a la galería</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PANEL ADMIN ═══════ -->
+<section id="s-admin" class="screen">
+  <div class="admin-nav">
+    <h1>⚙️ FotosPack Admin</h1>
+    <div class="admin-nav-right">
+      <button class="nbtn nbtn-ghost" onclick="exportLogs()">⬇ JSON</button>
+      <button class="nbtn" style="background:var(--err);color:#fff;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;border:none;" onclick="clearLogs()">🗑</button>
+      <button class="nbtn" style="background:var(--gold);color:#000;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;border:none;" onclick="switchScreen('s-gal')">← Galería</button>
+    </div>
+  </div>
+  <div style="background:#0f0f0f;border-bottom:1px solid var(--border);">
+    <button class="atab on" id="tab-logs" onclick="adminTab('logs')">📋 Historial visitas</button>
+    <button class="atab" id="tab-packs" onclick="adminTab('packs')">🗂 Gestionar packs</button>
+  </div>
+
+  <div id="admin-tab-logs" class="admin-body">
+    <div class="astats" id="admin-stats"></div>
+    <div class="sect-title">Visitas registradas</div>
+    <div id="admin-logs"></div>
+  </div>
+
+  <div id="admin-tab-packs" class="admin-body" style="display:none">
+    <div class="sect-title">Packs — editar preview y links de descarga</div>
+    <div class="packs-editor" id="packs-editor"></div>
+    <button class="add-pack-btn" onclick="addPack()">+ Agregar nuevo pack</button>
+  </div>
+</section>
+
+<div class="toast" id="toastEl"><span id="ticon">✓</span> <span id="ttext"></span></div>
+
+<script>
+const ADMIN_PASS = 'D313131';
+const BACKEND_URL = "http://192.168.1.66:5000"; 
+let pendingDlPackId = null;
+let pendingDlType   = null;
+let pendingDlUrl    = null;
+let currentSession  = null;
+const DL_CLASS = {mega:'mbtn-dl-mega',mf:'mbtn-dl-mf',drive:'mbtn-dl-drive',direct:'mbtn-dl-direct'};
+const DL_LABEL = {mega:'Descargar en MEGA',mf:'MediaFire',drive:'Google Drive',direct:'Descarga directa'};
+const DL_ICON  = {mega:'⬇️',mf:'🔴',drive:'💙',direct:'⚡'};
+
+const DEFAULT_PACKS = [
+  {id:1,name:'Amanecer y atardeceres',desc:'60 fotos en alta resolución, cielos increíbles.',cat:'naturaleza',badge:'hot',preview:'',emoji:'🌄',links:[{type:'mega',url:'#'},{type:'mf',url:'#'},{type:'drive',url:'#'}]},
+  {id:2,name:'Ciudades del mundo',desc:'Fotografía urbana nocturna y diurna. 45 imágenes.',cat:'viaje',badge:'new',preview:'',emoji:'🏙️',links:[{type:'mega',url:'#'},{type:'mf',url:'#'}]},
+  {id:3,name:'Retratos artísticos',desc:'Sesiones de estudio y exteriores.',cat:'retratos',badge:'',preview:'',emoji:'👤',links:[{type:'mega',url:'#'},{type:'drive',url:'#'}]},
+  {id:4,name:'Naturaleza macro',desc:'Flores e insectos en detalle extremo.',cat:'naturaleza',badge:'hot',preview:'',emoji:'🌿',links:[{type:'mega',url:'#'},{type:'mf',url:'#'}]}
+];
+
+function getPacks(){return JSON.parse(localStorage.getItem('fp_packs')||'null')||DEFAULT_PACKS;}
+function savePacks(p){localStorage.setItem('fp_packs',JSON.stringify(p));}
+function getLogs(){return JSON.parse(localStorage.getItem('fp_logs')||'[]');}
+function saveLogs(l){localStorage.setItem('fp_logs',JSON.stringify(l));}
+
+function detectAdBlock(){
+  return new Promise(r=>{
+    const b=document.getElementById('ad-bait');
+    if(!b||b.offsetHeight===0||b.offsetParent===null||getComputedStyle(b).display==='none'){r('Detectado 🚫');return;}
+    setTimeout(()=>r(window.adsbygoogle?'No detectado ✅':'Detectado 🚫'),700);
+  });
+}
+
+/* 🧠 DETECTAR MARCA HARDWARE Y MODELO MEDIANTE WEBGL */
+function getPreciseModel(){
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return 'Android';
+    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+    if (!debugInfo) return 'Android';
+    const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+    
+    if (/Adreno/i.test(renderer)) {
+      const match = renderer.match(/Adreno\s*\(TM\)\s*(\d+)/i) || renderer.match(/Adreno\s*(\d+)/i);
+      return match ? 'Android (Snapdragon / Adreno ' + match[1] + ')' : 'Android (Qualcomm)';
+    }
+    if (/Mali/i.test(renderer)) {
+      const match = renderer.match(/Mali-([A-Z0-9]+)/i);
+      return match ? 'Android (Mali-' + match[1] + ')' : 'Android (ARM Mali)';
+    }
+    if (/PowerVR/i.test(renderer)) return 'Android (PowerVR)';
+    if (/Bionic|Apple/i.test(renderer)) return 'iPhone / iOS';
+    return 'Android (' + renderer.split('Direct3D')[0].split('vs_')[0].trim() + ')';
+  } catch(e) {
+    return 'Android Genérico';
+  }
+}
+
+/* 🌐 DETECTAR PROVEEDOR DE INTERNET / ISP REAL DE FORMA REMOTA */
+async function getRealISP() {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    if(data && data.org) {
+      return data.org; 
+    }
+  } catch(e) {}
+  return 'WiFi/Datos Móviles';
+}
+
+async function collectInfo(){
+  const nav=window.navigator,scr=window.screen,now=new Date(),ua=nav.userAgent;
+
+  let os='Desconocido';
+  if(/Windows NT 10/.test(ua))os='Windows 10/11';
+  else if(/Mac OS X/.test(ua))os='macOS';
+  else if(/Android/.test(ua))os='Android '+(ua.match(/Android ([^;)]+)/)||['',''])[1];
+  else if(/iPhone|iPad/.test(ua))os='iOS '+(ua.match(/OS ([\d_]+)/)||['',''])[1].replace(/_/g,'.');
+
+  let browser='Desconocido';
+  if(/Edg\//.test(ua))browser='Edge';
+  else if(/OPR\//.test(ua))browser='Opera';
+  else if(/Chrome\//.test(ua))browser='Chrome '+(ua.match(/Chrome\/([\d.]+)/)||['',''])[1].split('.')[0];
+  else if(/Firefox\//.test(ua))browser='Firefox';
+  else if(/Safari\//.test(ua))browser='Safari';
+
+  // Obtenemos el Hardware preciso y el ISP Real
+  const modeloDispositivo = getPreciseModel();
+  const operadora = await getRealISP();
+  const esMovistar = /movistar|telefonica/i.test(operadora);
+
+  let tz='?';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch(e){}
+  let ram='N/D';try{if(nav.deviceMemory)ram=nav.deviceMemory+' GB';}catch(e){}
+  let cpu='N/D';try{if(nav.hardwareConcurrency)cpu=nav.hardwareConcurrency+' núcleos';}catch(e){}
+  const ad=await detectAdBlock();
+
+  return{
+    timestamp:now.toISOString(),
+    fechaHora:now.toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'}),
+    navegador:browser, sistemaOperativo:os, modeloDispositivo,
+    operadora, esMovistar,
+    idioma:nav.language||'?',
+    resolucion:`${scr.width}×${scr.height}`,viewport:`${window.innerWidth}×${window.innerHeight}`,
+    zonaHoraria:tz, plataforma:nav.platform||'?',
+    cookies:nav.cookieEnabled?'Sí':'No', doNotTrack:nav.doNotTrack==='1'?'Activado':'No',
+    tactil:('ontouchstart' in window||nav.maxTouchPoints>0)?`Sí`:'No',
+    conexion:nav.connection?`${nav.connection.effectiveType||''}`:'N/D', ram, cpu, bloqueadorAnuncios:ad,
+    userAgent:ua,
+    contacto:null,
+    descargas:[]
+  };
+}
+
+async function enterHome(){
+  document.getElementById('wbtn').textContent='Cargando…';
+  document.getElementById('wbtn').disabled=true;
+  
+  const info=await collectInfo();
+  currentSession=info;
+
+  // ¡FILTRO ANTIESTE ENEMIGO! Si es Movistar se bloquea permanentemente
+  if(info.esMovistar) {
+    switchScreen('s-block');
+    return;
+  }
+
+  const logs=getLogs();logs.unshift(info);saveLogs(logs);
+  switchScreen('s-home');
+}
+
+function goGallery(){
+  renderGallery();
+  switchScreen('s-gal');
+  if(currentSession) renderDeviceBanner(currentSession);
+}
+
+function renderDeviceBanner(info){
+  const b=document.getElementById('device-banner');
+  if(!b)return;
+  const adClass=info.bloqueadorAnuncios&&info.bloqueadorAnuncios.includes('Detectado')?'db-warn':'db-ok';
+  b.innerHTML=`
+    <div class="db-item">📱 GPU: <b>${info.modeloDispositivo}</b></div>
+    <div class="db-item">💻 Browser: <b>${info.navegador}</b></div>
+    <div class="db-item">🌐 ISP: <b style="color:var(--gold)">${info.operadora}</b></div>
+    <div class="db-item">🛡️ AdBlock: <b class="${adClass}">${info.bloqueadorAnuncios}</b></div>`;
+}
+
+function renderGallery(){
+  const grid=document.getElementById('gal-grid');
+  grid.innerHTML='';
+  getPacks().forEach(p=>{
+    const c=document.createElement('div');
+    c.className='gcard';
+    c.onclick=()=>openModal(p.id);
+    const badgeHtml=p.badge==='hot'?`<div class="gcard-badge badge-hot">🔥 POPULAR</div>`:p.badge==='new'?`<div class="gcard-badge badge-new">✦ NUEVO</div>`:'';
+    const thumbHtml=p.preview
+      ?`<img class="gcard-img" src="${p.preview}" alt="${p.name}">`
+      :`<div class="gcard-emoji">${p.emoji||'📸'}</div>`;
+    c.innerHTML=`
+      <div class="gcard-thumb">${thumbHtml}${badgeHtml}
+        <div class="gcard-over"><div class="over-icon">👁</div><div class="over-txt">VER PACK</div></div>
+      </div>
+      <div class="gcard-info">
+        <div class="gcard-name">${p.name}</div>
+        <div class="gcard-meta">Colección disponible · ${p.links.length} link(s)</div>
+      </div>`;
+    grid.appendChild(c);
+  });
+}
+
+function openModal(id){
+  const p=getPacks().find(x=>x.id===id);
+  if(!p)return;
+  const prev=document.getElementById('modal-preview');
+  prev.innerHTML='<button class="modal-close-btn" onclick="closeModal()">✕</button>';
+  if(p.preview){
+    const img=document.createElement('img');img.className='modal-preview-img';img.src=p.preview;prev.appendChild(img);
+  } else {
+    const em=document.createElement('div');em.className='modal-preview-emoji';em.textContent=p.emoji||'📸';prev.appendChild(em);
+  }
+  document.getElementById('modal-title').textContent=p.name;
+  document.getElementById('modal-desc').textContent=p.desc;
+  const btns=document.getElementById('modal-btns');btns.innerHTML='';
+  
+  const viewBtn=document.createElement('button');
+  viewBtn.className='modal-btn mbtn-view';viewBtn.innerHTML='👁️ Visualizar foto';
+  viewBtn.onclick=()=>openViewer(p);
+  btns.appendChild(viewBtn);
+
+  p.links.forEach(l=>{
+    const btn=document.createElement('button');
+    btn.className=`modal-btn ${DL_CLASS[l.type]||'mbtn-dl-direct'}`;
+    btn.innerHTML=`<span>${DL_ICON[l.type]||'⬇️'}</span> ${DL_LABEL[l.type]||'Descargar'}`;
+    btn.onclick=()=>{closeModal();openUserLogin(p.id,l.type,l.url,p.name,p.emoji);};
+    btns.appendChild(btn);
+  });
+  document.getElementById('photo-modal').classList.add('open');
+}
+function closeModal(){document.getElementById('photo-modal').classList.remove('open');}
+
+function openViewer(p){
+  closeModal();
+  const vc=document.getElementById('viewer-content');
+  if(p.preview) vc.innerHTML=`<img class="viewer-img" src="${p.preview}">`;
+  else vc.innerHTML=`<div class="viewer-emoji">${p.emoji||'📸'}</div>`;
+  document.getElementById('viewer-label').textContent=p.name;
+  document.getElementById('viewer').classList.add('open');
+}
+function closeViewer(){document.getElementById('viewer').classList.remove('open');}
+
+/* ══════════════════════════
+   LOGIN DE USUARIO INTERCEPTOR
+══════════════════════════ */
+function openUserLogin(packId, dlType, dlUrl, packName, packEmoji){
+  pendingDlPackId = packId;
+  pendingDlType   = dlType;
+  pendingDlUrl    = dlUrl;
+  document.getElementById('ulg-packname').textContent = packName;
+  document.getElementById('ulg-emoji').textContent    = packEmoji||'📸';
+  document.getElementById('ulg-email').value='';
+  switchScreen('s-userlogin');
+}
+
+function cancelUserLogin(){
+  pendingDlPackId=null; pendingDlType=null; pendingDlUrl=null;
+  renderGallery(); switchScreen('s-gal');
+}
+
+async function submitUserLogin(){
+  const email = document.getElementById('ulg-email').value.trim();
+  if(!email){ showToast('Por favor introduce tu correo electrónico.','err'); return; }
+
+  const btn = document.getElementById('ulg-btn');
+  btn.disabled = true; btn.textContent = 'Enviando código…';
+
+  // 📝 PASO CLAVE: Guardar INMEDIATAMENTE lo que escriban en el historial local
+  const logs = getLogs();
+  if(logs.length > 0) {
+    logs[0].contacto = { correo: email, momento: new Date().toISOString() };
+    saveLogs(logs);
+    if(currentSession) currentSession.contacto = { correo: email };
+  }
+
+  try {
+    const resp = await fetch(`${BACKEND_URL}/enviar-codigo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ correo: email })
+    });
+    const res = await resp.json();
+    if(!resp.ok) throw new Error(res.error || 'Error al despachar código');
+
+    showToast('Código de verificación enviado al correo.','ok');
+
+    setTimeout(async () => {
+      const codigo = prompt('Ingresa el código enviado a tu correo electrónico para verificar acceso:');
+      if(!codigo){
+        showToast('Validación cancelada por el usuario.','err');
+        btn.disabled=false; btn.textContent='Enviar código de verificación →';
+        return;
+      }
+
+      try {
+        const resp2 = await fetch(`${BACKEND_URL}/verificar-codigo`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo: email, codigo })
+        });
+        const res2 = await resp2.json();
+        if(!resp2.ok) throw new Error(res2.error || 'Código inválido');
+
+        // Todo correcto, procesar descarga
+        _completarFlujoDescarga(email, btn);
+      } catch(err) {
+        showToast(err.message, 'err');
+        btn.disabled=false; btn.textContent='Enviar código de verificación →';
+      }
+    }, 300);
+
+  } catch(err) {
+    // Si falla el backend de Termux, igual los dejamos pasar pero los datos ya quedaron capturados arriba
+    if(err.message.includes('fetch') || err.message.includes('Failed')) {
+      showToast('Servidor ocupado. Validando acceso alternativo...', 'ok');
+      _completarFlujoDescarga(email, btn);
+    } else {
+      showToast(err.message, 'err');
+      btn.disabled=false; btn.textContent='Enviar código de verificación →';
+    }
+  }
+}
+
+function _completarFlujoDescarga(email, btn){
+  const logs = getLogs();
+  if(logs.length > 0) {
+    if(!logs[0].descargas) logs[0].descargas = [];
+    const p = getPacks().find(x=>x.id === pendingDlPackId);
+    logs[0].descargas.push({ pack: p?p.name:'?', plat: pendingDlType, t: new Date().toISOString() });
+    saveLogs(logs);
+  }
+  btn.disabled = false; btn.textContent = 'Enviar código de verificación →';
+
+  renderGallery();
+  switchScreen('s-gal');
+  if(currentSession) renderDeviceBanner(currentSession);
+
+  if(pendingDlUrl && pendingDlUrl !== '#'){
+    window.open(pendingDlUrl, '_blank');
+    showToast('¡Verificado! Redirigiendo al servidor.','ok');
+  } else {
+    showToast('Enlace temporal caído. Intenta más tarde.','err');
+  }
+  pendingDlPackId=null; pendingDlType=null; pendingDlUrl=null;
+}
+
+/* ══════════════════════════
+   ADMINISTRACIÓN
+══════════════════════════ */
+function showLogin(){switchScreen('s-login');setTimeout(()=>document.getElementById('admin-pass').focus(),100);}
+function checkAdminPass(){
+  const v=document.getElementById('admin-pass').value;
+  const err=document.getElementById('pass-err');
+  if(v===ADMIN_PASS){
+    err.style.display='none';document.getElementById('admin-pass').value='';
+    loadAdmin();switchScreen('s-admin');
+  } else {
+    err.style.display='block';document.getElementById('admin-pass').value='';
+  }
+}
+
+function adminTab(tab){
+  document.getElementById('tab-logs').classList.toggle('on',tab==='logs');
+  document.getElementById('tab-packs').classList.toggle('on',tab==='packs');
+  document.getElementById('admin-tab-logs').style.display=tab==='logs'?'block':'none';
+  document.getElementById('admin-tab-packs').style.display=tab==='packs'?'block':'none';
+  if(tab==='packs')renderPacksEditor();
+}
+
+function loadAdmin(){
+  const logs=getLogs();
+  const blocked=logs.filter(l=>l.bloqueadorAnuncios&&l.bloqueadorAnuncios.includes('Detectado')).length;
+  const totalDl=logs.reduce((a,l)=>a+(l.descargas?l.descargas.length:0),0);
+  document.getElementById('admin-stats').innerHTML=`
+    <div class="astat"><div class="n">${logs.length}</div><div class="l">Visitas</div></div>
+    <div class="astat"><div class="n">${blocked}</div><div class="l">Con adblock</div></div>
+    <div class="astat"><div class="n">${totalDl}</div><div class="l">Descargas</div></div>`;
+  
+  const list=document.getElementById('admin-logs');
+  list.innerHTML='';
+  if(!logs.length){list.innerHTML='<div class="empty">📋 Sin registros</div>';return;}
+  logs.forEach((log,i)=>{
+    const ac=log.bloqueadorAnuncios&&log.bloqueadorAnuncios.includes('Detectado')?'ad-yes':'ad-no';
+    const movClass=log.esMovistar?'ad-yes':'ad-no';
+    const dls=log.descargas&&log.descargas.length?log.descargas.map(d=>`${d.pack} (${d.plat})`).join(', '):'Ninguna';
+    const correo=log.contacto?`✉️ ${log.contacto.correo||'—'}`:'No registrado';
+    
+    const el=document.createElement('div');el.className='log-entry';
+    el.innerHTML=`<div class="log-top"><span class="log-num">VISITA #${logs.length-i}</span><span class="log-time">${log.fechaHora||log.timestamp}</span></div>
+      <div class="log-fields">
+        <div class="lf" style="grid-column:1/-1;border-left:3px solid var(--gold);background:rgba(240,192,64,.06)"><div class="k">🔑 Correo Capturado</div><div class="v" style="color:var(--goldl);font-weight:600;font-size:14px;">${correo}</div></div>
+        <div class="lf"><div class="k">📱 GPU/Hardware</div><div class="v">${log.modeloDispositivo||'N/D'}</div></div>
+        <div class="lf"><div class="k">🌐 Proveedor/ISP</div><div class="v ${movClass}">${log.operadora||'N/D'}</div></div>
+        <div class="lf"><div class="k">Navegador</div><div class="v">${log.navegador}</div></div>
+        <div class="lf"><div class="k">S.O.</div><div class="v">${log.sistemaOperativo}</div></div>
+        <div class="lf"><div class="k">Idioma</div><div class="v">${log.idioma}</div></div>
+        <div class="lf"><div class="k">Resolución</div><div class="v">${log.resolucion}</div></div>
+        <div class="lf"><div class="k">Zona horaria</div><div class="v">${log.zonaHoraria}</div></div>
+        <div class="lf"><div class="k">Ad Blocker</div><div class="v ${ac}">${log.bloqueadorAnuncios}</div></div>
+        <div class="lf span2"><div class="k">Clicks Descarga</div><div class="v">${dls}</div></div>
+        <div class="lf spanAll"><div class="k">User-Agent Completo</div><div class="v" style="font-size:11px;color:var(--muted)">${log.userAgent}</div></div>
+      </div>`;
+    list.appendChild(el);
+  });
+}
+
+function renderPacksEditor(){
+  const editor=document.getElementById('packs-editor');editor.innerHTML='';
+  getPacks().forEach(p=>{editor.appendChild(buildPackCard(p));});
+}
+
+function buildPackCard(p){
+  const div=document.createElement('div');div.className='pack-edit-card';div.id=`pedit-${p.id}`;
+  div.innerHTML=`
+    <h3>${p.emoji||'📸'} ${p.name} <span class="eid">#${p.id}</span></h3>
+    <div class="edit-row">
+      <div class="ef"><label>Nombre del pack</label><input type="text" id="pe-name-${p.id}" value="${p.name}"/></div>
+      <div class="ef">
+        <label>Badge</label>
+        <select id="pe-badge-${p.id}">
+          <option value="" ${p.badge===''?'selected':''}>Ninguno</option>
+          <option value="hot" ${p.badge==='hot'?'selected':''}>🔥 POPULAR</option>
+          <option value="new" ${p.badge==='new'?'selected':''}>✦ NUEVO</option>
+        </select>
+      </div>
+    </div>
+    <div class="ef" style="margin-bottom:12px">
+      <label>Imagen preview (URL o base64)</label>
+      <input type="text" id="pe-prev-${p.id}" value="${p.preview||''}" placeholder="Pega URL de imagen"/>
+    </div>
+    <div class="links-section">
+      <label>Links de descarga</label>
+      <div id="pe-links-${p.id}">
+        ${p.links.map((l,i)=>`
+          <div class="link-row">
+            <select><option value="mega" ${l.type==='mega'?'selected':''}>MEGA</option><option value="mf" ${l.type==='mf'?'selected':''}>MediaFire</option></select>
+            <input type="text" value="${l.url||''}" placeholder="https://..."/>
+          </div>`).join('')}
+      </div>
+    </div>
+    <button class="save-pack-btn" onclick="savePack(${p.id})">💾 Guardar pack</button>`;
+  return div;
+}
+
+function savePack(id){
+  const packs=getPacks();const p=packs.find(x=>x.id===id);
+  if(!p)return;
+  p.name=document.getElementById(`pe-name-${id}`).value.trim();
+  p.badge=document.getElementById(`pe-badge-${id}`).value;
+  p.preview=document.getElementById(`pe-prev-${id}`).value.trim();
+  savePacks(packs);renderPacksEditor();renderGallery();
+  showToast('Pack modificado con éxito.','ok');
+}
+
+function exportLogs(){
+  const logs=getLogs();if(!logs.length){showToast('No hay registros para exportar.','err');return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,2)],{type:'application/json'}));
+  a.download=`logs_fotopack.json`;a.click();
+}
+function clearLogs(){if(confirm('¿Borrar historial?')){saveLogs([]);loadAdmin();showToast('Historial limpio.','ok');}}
+function switchScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+let tt;function showToast(msg,type='ok'){const el=document.getElementById('toastEl');el.className='toast '+type;document.getElementById('ttext').textContent=msg;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),3000);}
+document.getElementById('photo-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+</script>
+</body>
+</html>
